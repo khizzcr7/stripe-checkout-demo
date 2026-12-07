@@ -8,13 +8,18 @@ export const dynamic = "force-dynamic";
 export default function Home() {
   const configured = isStripeConfigured();
   return (
-    <main className="container">
-      <h1>Khizar&apos;s Demo Store</h1>
-      <p className="lede">
-        Three digital products, sold with Stripe Checkout. Test mode only —
-        no real money moves here. Pick a product, pay with the test card, and
-        watch the webhook fulfil the order.
-      </p>
+    <main>
+      <section className="intro">
+        <h1>
+          Three digital products for people who build on Dynamics 365 and
+          Power Platform.
+        </h1>
+        <p className="lede">
+          Sold with Stripe Checkout. This store runs in test mode only — no
+          real money moves here. Pick a product, pay with the test card, and
+          watch the webhook fulfil the order.
+        </p>
+      </section>
       <Storefront configured={configured} />
     </main>
   );

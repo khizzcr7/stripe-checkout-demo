@@ -16,14 +16,16 @@ export default function OrdersPage() {
   }, []);
 
   return (
-    <main className="container">
-      <h1>Fulfilled orders</h1>
-      <p className="lede">
-        Orders recorded by the <code>/api/webhook</code> endpoint when Stripe
-        sends <code>checkout.session.completed</code>. Demo-only store: orders
-        live in memory, so they can disappear when the serverless function
-        cold-starts. A real store would write them to a database.
-      </p>
+    <main>
+      <section className="intro">
+        <h1>Fulfilled orders</h1>
+        <p className="lede">
+          Orders recorded by the <code>/api/webhook</code> endpoint when Stripe
+          sends <code>checkout.session.completed</code>. Demo-only store:
+          orders live in memory, so they can disappear when the serverless
+          function cold-starts. A real store would write them to a database.
+        </p>
+      </section>
       {error && <div className="error">{error}</div>}
       {orders.length === 0 ? (
         <p className="lede">
@@ -44,7 +46,7 @@ export default function OrdersPage() {
             {orders.map((o) => (
               <tr key={o.id}>
                 <td>{o.id}</td>
-                <td>{o.productName}</td>
+                <td className="product">{o.productName}</td>
                 <td>
                   {(o.amountCents / 100).toFixed(2)} {o.currency}
                 </td>
@@ -55,9 +57,11 @@ export default function OrdersPage() {
           </tbody>
         </table>
       )}
-      <p className="footer">
-        <Link href="/">Back to the store</Link>
-      </p>
+      <footer className="footer">
+        <p>
+          <Link href="/">Back to the store</Link>
+        </p>
+      </footer>
     </main>
   );
 }

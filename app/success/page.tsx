@@ -9,18 +9,16 @@ export default async function Success({
   const sessionId = params.session_id;
 
   return (
-    <main className="container center">
+    <main className="center">
       <h1>Payment successful</h1>
       <p className="lede">
         Thanks! Your test payment went through and the order was fulfilled by
         the webhook.
       </p>
       {sessionId && (
-        <p className="lede">
-          Checkout session: <code>{sessionId}</code>
-        </p>
+        <div className="session">Checkout session: {sessionId}</div>
       )}
-      <p>
+      <p className="links">
         <Link href="/orders">See fulfilled orders</Link> ·{" "}
         <Link href="/">Back to the store</Link>
       </p>

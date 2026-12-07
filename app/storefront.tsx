@@ -41,42 +41,70 @@ export default function Storefront({ configured }: { configured: boolean }) {
   return (
     <>
       {configured ? (
-        <div className="banner ok">
+        <div className="testbox">
+          <span className="label">How to pay — test card</span>
           Stripe test mode is connected. Use card{" "}
-          <strong>4242 4242 4242 4242</strong>, any future expiry, any CVC.
-          No real payment is taken.
+          <code>4242 4242 4242 4242</code>, any future expiry, any CVC. No real
+          payment is taken.
         </div>
       ) : (
-        <div className="banner">
-          Demo mode: Stripe is not configured on this deployment yet. Add the
-          test keys (<code>STRIPE_SECRET_KEY</code>,{" "}
-          <code>STRIPE_WEBHOOK_SECRET</code>) in Vercel environment variables
-          and redeploy to enable checkout. See the README.
+        <div className="testbox">
+          <span className="label">Demo mode</span>
+          Stripe is not configured on this deployment yet. Add the test keys (
+          <code>STRIPE_SECRET_KEY</code>, <code>STRIPE_WEBHOOK_SECRET</code>)
+          in Vercel environment variables and redeploy to enable checkout.
+          See the README.
         </div>
       )}
 
-      <div className="grid">
-        {PRODUCTS.map((product) => (
-          <div className="card" key={product.id}>
-            <span className="tag">{product.tag}</span>
-            <h2>{product.name}</h2>
-            <p>{product.description}</p>
-            <div className="price">{formatPrice(product.priceCents)}</div>
-            <BuyButton product={product} disabled={!configured} />
-          </div>
+      <div className="ledger">
+        {PRODUCTS.map((product, i) => (
+          <article className="row" key={product.id}>
+            <span className="num">{String(i + 1).padStart(2, "0")}</span>
+            <div>
+              <span className="tag">{product.tag}</span>
+              <h2>{product.name}</h2>
+              <p>{product.description}</p>
+            </div>
+            <div className="buy">
+              <div className="price">{formatPrice(product.priceCents)}</div>
+              <BuyButton product={product} disabled={!configured} />
+            </div>
+          </article>
         ))}
       </div>
 
-      <div className="footer">
-        <p>
-          How it works: each Buy button calls <code>/api/checkout</code>,
-          which creates a Stripe Checkout Session (test mode) and redirects
-          you to Stripe. After payment, Stripe sends a{" "}
-          <code>checkout.session.completed</code> webhook to{" "}
-          <code>/api/webhook</code>, which verifies the signature and records
-          the fulfilled order. See fulfilled orders on the{" "}
-          <a href="/orders">orders page</a>.
-        </p>
+      <section className="how">
+        <h2>How it works</h2>
+        <ol>
+          <li>
+            <span className="step">01</span>
+            <span>
+              Each Buy button calls <code>/api/checkout</code>, which creates
+              a Stripe Checkout Session (test mode) and redirects you to
+              Stripe.
+            </span>
+          </li>
+          <li>
+            <span className="step">02</span>
+            <span>
+              After payment, Stripe sends a{" "}
+              <code>checkout.session.completed</code> webhook to{" "}
+              <code>/api/webhook</code>.
+            </span>
+          </li>
+          <li>
+            <span className="step">03</span>
+            <span>
+              The webhook verifies the signature and records the fulfilled
+              order. See fulfilled orders on the{" "}
+              <a href="/orders">orders page</a>.
+            </span>
+          </li>
+        </ol>
+      </section>
+
+      <footer className="footer">
         <p>
           Built by Muhammad Khizar — Dynamics 365 / Power Platform and
           full-stack developer. Source:{" "}
@@ -84,7 +112,7 @@ export default function Storefront({ configured }: { configured: boolean }) {
             github.com/khizzcr7/stripe-checkout-demo
           </a>
         </p>
-      </div>
+      </footer>
     </>
   );
 }

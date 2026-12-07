@@ -1,5 +1,25 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
+
+const display = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "500", "600"],
+});
+
+const sans = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  weight: ["400", "500", "600"],
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  weight: ["400", "500"],
+});
 
 export const metadata: Metadata = {
   title: "Khizar's Demo Store — Stripe Checkout",
@@ -13,8 +33,25 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+    >
+      <body>
+        <div className="container">
+          <header className="masthead">
+            <Link href="/" className="wordmark">
+              Khizar&rsquo;s Demo Store
+            </Link>
+            <nav>
+              <span className="mode">Test mode</span>
+              <Link href="/orders">Orders</Link>
+              <Link href="/">Store</Link>
+            </nav>
+          </header>
+          {children}
+        </div>
+      </body>
     </html>
   );
 }
