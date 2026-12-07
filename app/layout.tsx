@@ -6,7 +6,7 @@ import "./globals.css";
 const display = Fraunces({
   subsets: ["latin"],
   variable: "--font-display",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const sans = Inter({
@@ -45,8 +45,10 @@ export default function RootLayout({
             </Link>
             <nav>
               <span className="mode">Test mode</span>
+              <Link href="/#products">Store</Link>
+              <Link href="/#how">How it works</Link>
+              <Link href="/#faq">FAQ</Link>
               <Link href="/orders">Orders</Link>
-              <Link href="/">Store</Link>
             </nav>
           </header>
           {children}

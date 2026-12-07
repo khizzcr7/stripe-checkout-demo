@@ -10,6 +10,11 @@ export default async function Success({
 
   return (
     <main className="center">
+      <div className="mark">
+        <svg viewBox="0 0 24 24">
+          <path d="M4 12.5l5 5L20 6.5" />
+        </svg>
+      </div>
       <h1>Payment successful</h1>
       <p className="lede">
         Thanks! Your test payment went through and the order was fulfilled by

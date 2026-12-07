@@ -1,6 +1,7 @@
-/* Khizar's Demo Store — editorial storefront redesign.
-   Warm paper, ink, one deep-green accent. Flat, no gradients, no cards,
-   no pill badges, no rounded corners. Typography does the work. */
+/* Khizar's Demo Store — storefront redesign v2.
+   Rich premium digital-product store: warm paper, ink, one deep-green accent,
+   designed product covers. Flat colour, no gradients, no glassmorphism,
+   no purple/blue, no pill-badge soup, no emoji. */
 
 * {
   box-sizing: border-box;
@@ -9,16 +10,22 @@
 :root {
   --paper: #f7f3ea;
   --paper-2: #efe9db;
+  --card: #fffdf8;
   --ink: #1c1a17;
   --ink-soft: #5c564a;
+  --ink-faint: #8a8271;
   --line: #d8d0be;
   --line-strong: #1c1a17;
   --green: #1e4d3b;
   --green-deep: #143627;
+  --green-light: #8fbc9f;
+  --terra: #c25e3e;
+  --red: #9c2b1b;
 }
 
 html {
   background: var(--paper);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -58,7 +65,7 @@ code {
 /* ---------- shell ---------- */
 
 .container {
-  max-width: 880px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 24px 96px;
 }
@@ -71,7 +78,7 @@ code {
   gap: 16px;
   padding: 28px 0 16px;
   border-bottom: 1px solid var(--line-strong);
-  margin-bottom: 48px;
+  margin-bottom: 40px;
 }
 
 .masthead a.wordmark {
@@ -106,29 +113,103 @@ code {
   color: var(--green);
 }
 
-/* ---------- intro ---------- */
+/* ---------- hero band ---------- */
 
-.intro {
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 60px 56px 52px;
   margin-bottom: 40px;
 }
 
-.intro h1 {
+.hero .eyebrow {
+  display: block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green-light);
+  margin-bottom: 20px;
+}
+
+.hero h1 {
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(2rem, 5vw, 2.9rem);
-  line-height: 1.12;
+  font-size: clamp(2.3rem, 5.2vw, 3.5rem);
+  line-height: 1.08;
   letter-spacing: -0.015em;
-  font-weight: 600;
-  margin: 0 0 16px;
+  font-weight: 700;
+  margin: 0 0 18px;
+  max-width: 760px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--green-light);
+}
+
+.hero .lede {
+  color: #e6dfcd;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  margin: 0 0 28px;
   max-width: 640px;
 }
 
-.intro .lede,
-.lede {
-  color: var(--ink-soft);
-  font-size: 1.02rem;
-  line-height: 1.65;
+.hero .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.btn-primary,
+.btn-ghost {
+  display: inline-block;
+  padding: 13px 24px;
+  font-family: var(--font-sans), -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--paper);
+  border: 1px solid var(--green);
+}
+
+.btn-primary:hover {
+  background: var(--green-deep);
+  border-color: var(--green-deep);
+  color: var(--paper);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--paper);
+  border: 1px solid #6b6355;
+}
+
+.btn-ghost:hover {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+
+.hero .trust {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9b09a;
   margin: 0;
-  max-width: 620px;
+}
+
+.hero .trust b {
+  color: var(--green-light);
+  font-weight: 500;
 }
 
 /* ---------- test-mode notice ---------- */
@@ -136,9 +217,9 @@ code {
 .testbox {
   border: 1px solid var(--line-strong);
   border-left: 4px solid var(--green);
-  background: var(--paper-2);
+  background: var(--card);
   padding: 16px 20px;
-  margin-bottom: 8px;
+  margin-bottom: 40px;
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -159,66 +240,168 @@ code {
   font-size: 0.92em;
 }
 
-/* ---------- product ledger ---------- */
+/* ---------- section heads ---------- */
 
-.ledger {
-  border-top: 1px solid var(--line-strong);
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 12px;
+  margin: 64px 0 28px;
 }
 
-.row {
-  display: grid;
-  grid-template-columns: 44px 1fr auto;
-  gap: 24px;
-  align-items: start;
-  padding: 30px 0 32px;
-  border-bottom: 1px solid var(--line);
+.section-head h2 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+  margin: 0;
 }
 
-.row .num {
+.section-head .note {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-soft);
-  padding-top: 6px;
+  margin: 0;
 }
 
-.row .tag {
+/* ---------- product cards ---------- */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  display: flex;
+  flex-direction: column;
+}
+
+.cover {
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cover-flow {
+  background: var(--green);
+}
+
+.cover-code {
+  background: var(--ink);
+}
+
+.cover-resume {
+  background: var(--paper-2);
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 22px 22px 24px;
+}
+
+.card-body .tag {
   display: block;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--green);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
-.row h2 {
+.card-body h2 {
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   line-height: 1.25;
   letter-spacing: -0.01em;
   font-weight: 600;
   margin: 0 0 10px;
 }
 
-.row p {
+.card-body .benefit {
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   line-height: 1.65;
-  margin: 0;
-  max-width: 520px;
+  margin: 0 0 18px;
 }
 
-.row .buy {
-  text-align: right;
-  padding-top: 4px;
-  min-width: 148px;
-}
-
-.row .price {
+.includes-label {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 1.35rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 0 0 10px;
+}
+
+.includes {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+}
+
+.includes li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 7px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.includes li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+}
+
+.card-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.card-foot .price {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 1.45rem;
   font-weight: 500;
-  margin-bottom: 12px;
+  line-height: 1.1;
+}
+
+.card-foot .per {
+  display: block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 4px;
+}
+
+.card-foot .buybtn {
+  flex: 1;
+  max-width: 190px;
 }
 
 button {
@@ -253,73 +436,309 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+.card-foot button {
+  width: 100%;
+}
+
 .error {
-  color: #9c2b1b;
+  color: var(--red);
   margin-top: 12px;
   font-size: 0.9rem;
   line-height: 1.5;
   text-align: left;
 }
 
-/* ---------- how it works ---------- */
+/* ---------- cover art: flow diagram ---------- */
 
-.how {
-  margin: 56px 0 0;
+.flow-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
-.how h2,
-.section-title {
+.flow-svg text {
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.72rem;
-  font-weight: 500;
+  fill: var(--paper);
+}
+
+.flow-svg .flow-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  fill: var(--green-light);
+}
+
+.flow-svg .node-label {
+  font-size: 12px;
+}
+
+/* ---------- cover art: code window ---------- */
+
+.codewin {
+  position: absolute;
+  inset: 16px;
+  background: #24211c;
+  border: 1px solid #4a4436;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.codewin-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #4a4436;
+}
+
+.codewin-bar .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #6b6355;
+}
+
+.codewin-bar .dot:first-child {
+  background: var(--terra);
+}
+
+.codewin-bar .fname {
+  margin-left: 6px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: #b9b09a;
+}
+
+.codewin pre {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11.5px;
+  line-height: 1.75;
+  color: #e6dfcd;
+  overflow: hidden;
+}
+
+.codewin pre .cl {
+  display: block;
+}
+
+.codewin pre .kw {
+  color: var(--green-light);
+}
+
+.codewin pre .str {
+  color: #d9a05b;
+}
+
+.codewin pre .cm {
+  color: #8a8271;
+  font-style: italic;
+}
+
+.codewin pre .ty {
+  color: #d8b4a0;
+}
+
+/* ---------- cover art: resume document ---------- */
+
+.doc {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 76%;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-left: 5px solid var(--terra);
+  box-shadow: 0 12px 28px rgba(28, 26, 23, 0.22);
+  padding: 18px 18px 14px;
+}
+
+.doc-name {
+  width: 52%;
+  height: 12px;
+  background: var(--ink);
+  margin-bottom: 8px;
+}
+
+.doc-role {
+  width: 34%;
+  height: 7px;
+  background: var(--terra);
+  margin-bottom: 16px;
+}
+
+.doc-line {
+  height: 6px;
+  background: #d9d2c0;
+  margin-bottom: 9px;
+}
+
+.doc-line.short {
+  width: 72%;
+}
+
+.doc-line.weak {
+  background: #e5cfa8;
+  border-bottom: 2px solid var(--green);
+}
+
+.doc .score {
+  position: absolute;
+  right: -14px;
+  bottom: -14px;
+  width: 66px;
+  height: 66px;
+  background: var(--green);
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.doc .score b {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.doc .score span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.cover-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-soft);
-  margin: 0 0 4px;
 }
 
-.how ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line-strong);
-}
+/* ---------- how it works ---------- */
 
-.how li {
+.how-grid {
   display: grid;
-  grid-template-columns: 44px 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--ink-soft);
 }
 
-.how li .step {
+.how-card {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  padding: 24px 24px 26px;
+}
+
+.how-card .step {
+  display: block;
   font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.8rem;
-  color: var(--ink);
-  padding-top: 2px;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: var(--green);
+  margin-bottom: 14px;
 }
 
-.how li code {
-  font-size: 0.86em;
+.how-card h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
 }
 
-/* ---------- footer ---------- */
-
-.footer {
-  margin-top: 64px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line-strong);
+.how-card p {
   color: var(--ink-soft);
-  font-size: 0.88rem;
-  line-height: 1.7;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  margin: 0;
 }
 
-.footer p {
+/* ---------- FAQ ---------- */
+
+.faq {
+  border-top: 1px solid var(--line-strong);
+}
+
+.faq-item {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 24px;
+}
+
+.faq-item h3 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   margin: 0;
+}
+
+.faq-item p {
+  color: var(--ink-soft);
+  font-size: 0.93rem;
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ---------- footer band ---------- */
+
+.footer-band {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 44px 56px;
+  margin-top: 72px;
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.footer-band .wordmark {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 10px;
+}
+
+.footer-band p {
+  color: #b9b09a;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 420px;
+}
+
+.footer-band a {
+  color: var(--green-light);
+}
+
+.footer-band .foot-links {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-band .foot-links a {
+  text-decoration: none;
 }
 
 /* ---------- orders table ---------- */
@@ -359,7 +778,30 @@ a:focus-visible {
   font-size: 0.92rem;
 }
 
-/* ---------- success / cancel ---------- */
+/* ---------- intro / success / cancel ---------- */
+
+.intro {
+  margin-bottom: 40px;
+}
+
+.intro h1 {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(2rem, 5vw, 2.9rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  margin: 0 0 16px;
+  max-width: 640px;
+}
+
+.intro .lede,
+.lede {
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 620px;
+}
 
 .center {
   text-align: center;
@@ -379,12 +821,40 @@ a:focus-visible {
   margin: 0 auto;
 }
 
+.mark {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 28px;
+  background: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mark svg {
+  width: 32px;
+  height: 32px;
+  stroke: var(--paper);
+  stroke-width: 2.5;
+  fill: none;
+  stroke-linecap: square;
+}
+
+.mark.cancel-mark {
+  background: transparent;
+  border: 1px solid var(--line-strong);
+}
+
+.mark.cancel-mark svg {
+  stroke: var(--ink);
+}
+
 .session {
   display: inline-block;
   margin-top: 28px;
   padding: 14px 18px;
   border: 1px solid var(--line-strong);
-  background: var(--paper-2);
+  background: var(--card);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.82rem;
   word-break: break-all;
@@ -396,36 +866,46 @@ a:focus-visible {
   font-size: 0.95rem;
 }
 
+.backlink {
+  margin-top: 32px;
+  font-size: 0.95rem;
+}
+
 /* ---------- responsive ---------- */
+
+@media (max-width: 900px) {
+  .grid,
+  .how-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .faq-item {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
 
 @media (max-width: 640px) {
   .masthead {
     flex-wrap: wrap;
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 
-  .row {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 26px 0 28px;
+  .hero {
+    padding: 40px 24px;
   }
 
-  .row .num {
-    padding-top: 0;
+  .footer-band {
+    padding: 32px 24px;
   }
 
-  .row .buy {
-    text-align: left;
-    padding-top: 8px;
+  .card-foot {
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  .row .price {
-    margin-bottom: 10px;
-  }
-
-  .how li {
-    grid-template-columns: 32px 1fr;
-    gap: 12px;
+  .card-foot .buybtn {
+    max-width: none;
   }
 
   .table {

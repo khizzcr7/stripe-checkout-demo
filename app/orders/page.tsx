@@ -57,11 +57,9 @@ export default function OrdersPage() {
           </tbody>
         </table>
       )}
-      <footer className="footer">
-        <p>
-          <Link href="/">Back to the store</Link>
-        </p>
-      </footer>
+      <p className="backlink">
+        <Link href="/">Back to the store</Link>
+      </p>
     </main>
   );
 }
