@@ -9,7 +9,7 @@ export default async function Success({
   const sessionId = params.session_id;
 
   return (
-    <main className="container center">
+    <main className="page-center">
       <h1>Payment successful</h1>
       <p className="lede">
         Thanks! Your test payment went through and the order was fulfilled by

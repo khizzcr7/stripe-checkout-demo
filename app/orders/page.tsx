@@ -16,7 +16,7 @@ export default function OrdersPage() {
   }, []);
 
   return (
-    <main className="container">
+    <main className="orders-page">
       <h1>Fulfilled orders</h1>
       <p className="lede">
         Orders recorded by the <code>/api/webhook</code> endpoint when Stripe
@@ -30,7 +30,7 @@ export default function OrdersPage() {
           No orders yet. Buy something with the test card and come back.
         </p>
       ) : (
-        <table className="table">
+        <table className="orders-table">
           <thead>
             <tr>
               <th>Order</th>
@@ -55,7 +55,7 @@ export default function OrdersPage() {
           </tbody>
         </table>
       )}
-      <p className="footer">
+      <p className="back-link">
         <Link href="/">Back to the store</Link>
       </p>
     </main>

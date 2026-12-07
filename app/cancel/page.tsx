@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Cancel() {
   return (
-    <main className="container center">
+    <main className="page-center">
       <h1>Checkout cancelled</h1>
       <p className="lede">
         No worries — nothing was charged. You can try again whenever you like.
