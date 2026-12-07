@@ -31,18 +31,6 @@ export default function RootLayout({
         <div className="strip">
           Test mode — no real money moves · Pay with card 4242 4242 4242 4242
         </div>
-        <header className="site-header">
-          <a className="wordmark" href="/">
-            <span className="mark" />
-            KHIZAR&rsquo;S DEMO STORE
-          </a>
-          <nav className="site-nav">
-            <a href="/#shop">SHOP</a>
-            <a href="/#how">HOW IT WORKS</a>
-            <a href="/#faq">FAQ</a>
-            <a href="/orders">ORDERS</a>
-          </nav>
-        </header>
         {children}
         <footer className="site-footer">
           <p className="footer-mark">Khizar&rsquo;s Demo Store</p>
@@ -51,7 +39,7 @@ export default function RootLayout({
             full-stack developer. Test mode only — no real money moves.
           </p>
           <div className="footer-links">
-            <a href="/#shop">SHOP</a>
+            <a href="/">SHOP</a>
             <a href="/orders">ORDERS</a>
             <a href="https://github.com/khizzcr7/stripe-checkout-demo">
               SOURCE ON GITHUB
