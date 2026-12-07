@@ -3,7 +3,9 @@
 A small full-stack demo store: 3 digital products, Stripe Checkout, and a
 webhook that fulfils orders. **Test mode only — no real money moves here.**
 
-Live demo: https://stripe-checkout-demo.vercel.app
+Live demo: https://stripe-checkout-demo.vercel.app (deploy pending — the
+Vercel connection needs re-authorisation for the team scope; see
+"Deploying" below)
 Author: Muhammad Khizar — Dynamics 365 / Power Platform and full-stack
 developer (React, Next.js, Node.js). Upwork:
 https://www.upwork.com/freelancers/~01c5c6bc0e7d162f7b
@@ -62,6 +64,15 @@ when deployed).
 To get test keys: create a free account at https://dashboard.stripe.com,
 switch to **Test mode** (toggle, top right), then Developers → API keys.
 No card or business details are needed for test mode.
+
+## Deploying
+
+Vercel, project name `stripe-checkout-demo`, linked to this repo so pushes
+auto-deploy. Set the three test-mode env vars in the Vercel project
+settings (Production + Preview): `STRIPE_SECRET_KEY`,
+`STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`, then redeploy.
+Once live, add the webhook endpoint in the Stripe Dashboard pointing at
+`https://stripe-checkout-demo.vercel.app/api/webhook`.
 
 ## Test it
 
