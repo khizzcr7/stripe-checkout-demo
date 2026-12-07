@@ -54,29 +54,43 @@ const COVERS: Record<string, { src: string; alt: string }> = {
   },
 };
 
-/* What's inside each product — taken from the real product descriptions. */
-const INCLUDES: Record<string, string[]> = {
+/* Specifications per product — Apple-style spec rows, every fact taken
+   from the real product descriptions. Nothing invented. */
+const SPECS: Record<string, { label: string; value: string }[]> = {
   "flow-template-pack": [
-    "Leave, expense, case & document flows",
-    "Daily digest flow",
-    "JSON exports + setup guide",
-    "Works with Dynamics 365 & Microsoft 365",
+    { label: "Contents", value: "5 flow templates" },
+    { label: "Flows", value: "Leave, expense, case, document, daily digest" },
+    { label: "Format", value: "JSON exports + setup guide" },
+    { label: "Works with", value: "Dynamics 365 & Microsoft 365" },
   ],
   "d365-plugin-starter-kit": [
-    "Pre- and post-operation samples",
-    "Early-bound style helpers",
-    "xUnit + FakeXrmEasy tests that pass",
-    "Built from real day-job plugin work",
+    { label: "Contents", value: "Pre/post-op samples + helpers" },
+    { label: "Tests", value: "xUnit + FakeXrmEasy, passing out of the box" },
+    { label: "Format", value: "C# source" },
+    { label: "Works with", value: "Dataverse / Dynamics 365" },
   ],
   "ai-resume-review": [
-    "Bullet improvements",
-    "Keyword gaps vs your job description",
-    "Rewrite of your weakest section",
-    "Same engine as the HireSense demo",
+    { label: "Contents", value: "1 review credit" },
+    { label: "Input", value: "Your resume + a job description" },
+    {
+      label: "Output",
+      value: "Bullet improvements, keyword gaps, weakest-section rewrite",
+    },
+    { label: "Engine", value: "Same as the HireSense demo" },
   ],
 };
 
+/* Category filters — Gymshark-style: the chips actually filter the grid. */
+const CATEGORIES = ["All", "Power Automate", "Dynamics 365", "AI"] as const;
+type Category = (typeof CATEGORIES)[number];
+
 export default function Storefront({ configured }: { configured: boolean }) {
+  const [filter, setFilter] = useState<Category>("All");
+  const visible =
+    filter === "All"
+      ? PRODUCTS
+      : PRODUCTS.filter((p) => p.tag === filter);
+
   return (
     <>
       {configured ? (
@@ -98,12 +112,34 @@ export default function Storefront({ configured }: { configured: boolean }) {
 
       <div className="section-head" id="products">
         <h2>The products</h2>
-        <p className="note">Three digital products · Prices in USD · One-time purchase</p>
+        <p className="note">
+          Showing {visible.length} of {PRODUCTS.length} products · Prices in
+          USD · One-time purchase
+        </p>
+      </div>
+
+      <div
+        className="filters"
+        role="group"
+        aria-label="Filter products by category"
+      >
+        {CATEGORIES.map((cat) => (
+          <button
+            key={cat}
+            type="button"
+            className={filter === cat ? "chip chip-active" : "chip"}
+            aria-pressed={filter === cat}
+            onClick={() => setFilter(cat)}
+          >
+            {cat}
+          </button>
+        ))}
       </div>
 
       <div className="grid">
-        {PRODUCTS.map((product, i) => {
+        {visible.map((product) => {
           const cover = COVERS[product.id];
+          const index = PRODUCTS.indexOf(product);
           return (
             <article className="card" key={product.id}>
               <div className="cover">
@@ -111,17 +147,20 @@ export default function Storefront({ configured }: { configured: boolean }) {
               </div>
               <div className="card-body">
                 <div className="card-top">
-                  <span className="index">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="index">{String(index + 1).padStart(2, "0")}</span>
                   <span className="tag">{product.tag}</span>
                 </div>
                 <h2>{product.name}</h2>
                 <p className="benefit">{product.description}</p>
-                <p className="includes-label">What&rsquo;s inside</p>
-                <ul className="includes">
-                  {(INCLUDES[product.id] ?? []).map((item) => (
-                    <li key={item}>{item}</li>
+                <p className="includes-label">Specifications</p>
+                <dl className="specs">
+                  {(SPECS[product.id] ?? []).map((spec) => (
+                    <div className="spec-row" key={spec.label}>
+                      <dt>{spec.label}</dt>
+                      <dd>{spec.value}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
                 <div className="card-foot">
                   <div className="price-row">
                     <div className="price">{formatPrice(product.priceCents)}</div>
@@ -139,36 +178,36 @@ export default function Storefront({ configured }: { configured: boolean }) {
 
       <div className="section-head" id="how">
         <h2>How it works</h2>
-        <p className="note">Checkout → webhook → order</p>
+        <p className="note">From product to fulfilled order in three steps</p>
       </div>
 
-      <section className="how-grid">
-        <div className="how-card">
+      <ol className="journey">
+        <li>
           <span className="step">01</span>
-          <h3>Checkout</h3>
+          <h3>Choose &amp; pay</h3>
           <p>
             Each Buy button calls <code>/api/checkout</code>, which creates a
             Stripe Checkout Session (test mode) and redirects you to Stripe.
           </p>
-        </div>
-        <div className="how-card">
+        </li>
+        <li>
           <span className="step">02</span>
-          <h3>Webhook</h3>
+          <h3>Webhook verifies</h3>
           <p>
             After payment, Stripe sends a{" "}
             <code>checkout.session.completed</code> webhook to{" "}
             <code>/api/webhook</code>, which verifies the signature.
           </p>
-        </div>
-        <div className="how-card">
+        </li>
+        <li>
           <span className="step">03</span>
-          <h3>Fulfilled order</h3>
+          <h3>Order fulfilled</h3>
           <p>
             The verified webhook records the fulfilled order. See every order
             on the <a href="/orders">orders page</a>.
           </p>
-        </div>
-      </section>
+        </li>
+      </ol>
 
       <div className="section-head" id="faq">
         <h2>Questions</h2>

@@ -1,7 +1,10 @@
-/* Khizar's Demo Store — storefront redesign v3.
-   Bolder premium digital-product store: warm paper, ink, one deep-green
-   accent, real generated product cover art. Flat colour, no gradients,
-   no glassmorphism, no purple/blue, no pill-badge soup, no emoji. */
+/* Khizar's Demo Store — storefront redesign v4.
+   His five references: Allbirds + Glossier (photography-led clean cards,
+   simple nav), Kith (editorial hero), Gymshark (bold wordmark, working
+   category filters), Apple (per-product specifications, polished buying
+   journey). Warm paper, ink, one deep-green accent. Flat colour, no
+   gradients, no glassmorphism, no purple/blue, no pill-badge soup,
+   no emoji. */
 
 * {
   box-sizing: border-box;
@@ -70,6 +73,19 @@ code {
   padding: 0 24px 96px;
 }
 
+/* ---------- announcement strip (Glossier) ---------- */
+
+.strip {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 9px 16px;
+}
+
 /* Masthead, shared by every page via layout.tsx */
 .masthead {
   display: flex;
@@ -82,12 +98,22 @@ code {
 }
 
 .masthead a.wordmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-display), Georgia, serif;
-  font-size: 1.35rem;
-  font-weight: 600;
+  font-size: 1.6rem;
+  font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--ink);
   text-decoration: none;
+}
+
+.masthead a.wordmark .mark {
+  width: 13px;
+  height: 13px;
+  background: var(--green);
+  flex: none;
 }
 
 .masthead nav {
@@ -113,49 +139,54 @@ code {
   color: var(--green);
 }
 
-/* ---------- hero band ---------- */
+/* ---------- editorial hero (Kith) ---------- */
 
-.hero {
-  background: var(--ink);
-  color: var(--paper);
-  padding: 72px 56px 56px;
+.hero-editorial {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 24px 56px;
+  padding: 24px 0 40px;
+  border-bottom: 1px solid var(--line-strong);
   margin-bottom: 40px;
 }
 
-.hero .eyebrow {
+.hero-copy {
+  align-self: center;
+}
+
+.hero-editorial .eyebrow {
   display: block;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--green-light);
+  color: var(--green);
   margin-bottom: 20px;
 }
 
-.hero h1 {
+.hero-editorial h1 {
   font-family: var(--font-display), Georgia, serif;
-  font-size: clamp(2.3rem, 5.2vw, 3.5rem);
-  line-height: 1.08;
+  font-size: clamp(2.4rem, 5.4vw, 3.6rem);
+  line-height: 1.06;
   letter-spacing: -0.015em;
   font-weight: 700;
   margin: 0 0 18px;
-  max-width: 760px;
 }
 
-.hero h1 em {
+.hero-editorial h1 em {
   font-style: italic;
-  color: var(--green-light);
+  color: var(--green);
 }
 
-.hero .lede {
-  color: #e6dfcd;
+.hero-editorial .lede {
+  color: var(--ink-soft);
   font-size: 1.05rem;
   line-height: 1.65;
   margin: 0 0 28px;
-  max-width: 640px;
+  max-width: 560px;
 }
 
-.hero .actions {
+.hero-editorial .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
@@ -189,45 +220,79 @@ code {
 
 .btn-ghost {
   background: transparent;
-  color: var(--paper);
-  border: 1px solid #6b6355;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
 }
 
 .btn-ghost:hover {
-  border-color: var(--paper);
-  color: var(--paper);
+  border-color: var(--ink);
+  color: var(--ink);
 }
 
-.hero .trust {
+.hero-editorial .trust {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b9b09a;
+  color: var(--ink-soft);
   margin: 0;
 }
 
-.hero .trust b {
-  color: var(--green-light);
+.hero-editorial .trust b {
+  color: var(--green);
   font-weight: 500;
 }
 
+.hero-feature {
+  margin: 0;
+  align-self: center;
+}
+
+.hero-feature img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid var(--line-strong);
+}
+
+.hero-feature figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding-top: 12px;
+  font-family: var(--font-sans), -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.hero-feature figcaption span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green);
+  white-space: nowrap;
+}
+
 .hero-specs {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   gap: 12px 40px;
-  margin-top: 32px;
+  margin-top: 8px;
   padding-top: 20px;
-  border-top: 1px solid #3a352b;
+  border-top: 1px solid var(--line);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #b9b09a;
+  color: var(--ink-soft);
 }
 
 .hero-specs span {
-  color: var(--paper);
+  color: var(--ink);
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0;
@@ -378,29 +443,74 @@ code {
   margin: 0 0 10px;
 }
 
-.includes {
-  list-style: none;
+/* Category filters (Gymshark) — chips that actually filter the grid. */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.chip {
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+  padding: 8px 16px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.chip:hover:not(.chip-active) {
+  background: var(--paper-2);
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.chip-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* Specifications per product (Apple) — label/value rows, no bullets. */
+
+.specs {
   margin: 0 0 22px;
   padding: 0;
 }
 
-.includes li {
-  position: relative;
-  padding-left: 18px;
-  margin-bottom: 7px;
+.spec-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
   font-size: 0.9rem;
   line-height: 1.5;
-  color: var(--ink);
 }
 
-.includes li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 8px;
-  width: 7px;
-  height: 7px;
-  background: var(--green);
+.spec-row:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.spec-row dt {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-top: 2px;
+}
+
+.spec-row dd {
+  margin: 0;
+  color: var(--ink);
 }
 
 .card-foot {
@@ -480,21 +590,43 @@ a:focus-visible {
   text-align: left;
 }
 
-/* ---------- how it works ---------- */
+/* ---------- buying journey (Apple) ---------- */
 
-.how-grid {
+.journey {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
 }
 
-.how-card {
-  background: var(--card);
-  border: 1px solid var(--line-strong);
-  padding: 24px 24px 26px;
+.journey li {
+  padding: 28px 28px 30px 0;
+  border-right: 1px solid var(--line);
+  margin-right: 28px;
+  position: relative;
 }
 
-.how-card .step {
+.journey li:last-child {
+  border-right: none;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+.journey li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  background: var(--green);
+}
+
+.journey .step {
   display: block;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 1.7rem;
@@ -503,7 +635,7 @@ a:focus-visible {
   margin-bottom: 14px;
 }
 
-.how-card h3 {
+.journey h3 {
   font-family: var(--font-display), Georgia, serif;
   font-size: 1.25rem;
   font-weight: 600;
@@ -511,7 +643,7 @@ a:focus-visible {
   margin: 0 0 8px;
 }
 
-.how-card p {
+.journey p {
   color: var(--ink-soft);
   font-size: 0.93rem;
   line-height: 1.65;
@@ -729,8 +861,24 @@ a:focus-visible {
 
 @media (max-width: 900px) {
   .grid,
-  .how-grid {
+  .journey {
     grid-template-columns: 1fr;
+  }
+
+  .journey li {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .journey li:last-child {
+    border-bottom: none;
+  }
+
+  .hero-editorial {
+    grid-template-columns: 1fr;
+    gap: 28px;
   }
 
   .faq-item {
@@ -745,8 +893,8 @@ a:focus-visible {
     margin-bottom: 32px;
   }
 
-  .hero {
-    padding: 40px 24px;
+  .hero-editorial {
+    padding: 8px 0 32px;
   }
 
   .footer-band {

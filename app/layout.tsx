@@ -38,9 +38,13 @@ export default function RootLayout({
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <body>
+        <div className="strip">
+          Test mode — no real money moves · Pay with card 4242 4242 4242 4242
+        </div>
         <div className="container">
           <header className="masthead">
             <Link href="/" className="wordmark">
+              <span className="mark" aria-hidden="true" />
               Khizar&rsquo;s Demo Store
             </Link>
             <nav>
