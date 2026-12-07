@@ -1,7 +1,7 @@
-/* Khizar's Demo Store — storefront redesign v2.
-   Rich premium digital-product store: warm paper, ink, one deep-green accent,
-   designed product covers. Flat colour, no gradients, no glassmorphism,
-   no purple/blue, no pill-badge soup, no emoji. */
+/* Khizar's Demo Store — storefront redesign v3.
+   Bolder premium digital-product store: warm paper, ink, one deep-green
+   accent, real generated product cover art. Flat colour, no gradients,
+   no glassmorphism, no purple/blue, no pill-badge soup, no emoji. */
 
 * {
   box-sizing: border-box;
@@ -118,7 +118,7 @@ code {
 .hero {
   background: var(--ink);
   color: var(--paper);
-  padding: 60px 56px 52px;
+  padding: 72px 56px 56px;
   margin-bottom: 40px;
 }
 
@@ -212,6 +212,28 @@ code {
   font-weight: 500;
 }
 
+.hero-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #3a352b;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9b09a;
+}
+
+.hero-specs span {
+  color: var(--paper);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  margin-right: 6px;
+}
+
 /* ---------- test-mode notice ---------- */
 
 .testbox {
@@ -291,18 +313,14 @@ code {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line-strong);
-}
-
-.cover-flow {
-  background: var(--green);
-}
-
-.cover-code {
-  background: var(--ink);
-}
-
-.cover-resume {
   background: var(--paper-2);
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .card-body {
@@ -312,14 +330,27 @@ code {
   padding: 22px 22px 24px;
 }
 
+.card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.card-top .index {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-faint);
+}
+
 .card-body .tag {
-  display: block;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--green);
-  margin-bottom: 8px;
 }
 
 .card-body h2 {
@@ -374,12 +405,16 @@ code {
 
 .card-foot {
   margin-top: auto;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
   border-top: 1px solid var(--line);
   padding-top: 18px;
+}
+
+.card-foot .price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
 }
 
 .card-foot .price {
@@ -390,18 +425,15 @@ code {
 }
 
 .card-foot .per {
-  display: block;
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.66rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-faint);
-  margin-top: 4px;
 }
 
 .card-foot .buybtn {
-  flex: 1;
-  max-width: 190px;
+  width: 100%;
 }
 
 button {
@@ -446,184 +478,6 @@ a:focus-visible {
   font-size: 0.9rem;
   line-height: 1.5;
   text-align: left;
-}
-
-/* ---------- cover art: flow diagram ---------- */
-
-.flow-svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.flow-svg text {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  fill: var(--paper);
-}
-
-.flow-svg .flow-label {
-  font-size: 10px;
-  letter-spacing: 0.14em;
-  fill: var(--green-light);
-}
-
-.flow-svg .node-label {
-  font-size: 12px;
-}
-
-/* ---------- cover art: code window ---------- */
-
-.codewin {
-  position: absolute;
-  inset: 16px;
-  background: #24211c;
-  border: 1px solid #4a4436;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-.codewin-bar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
-  border-bottom: 1px solid #4a4436;
-}
-
-.codewin-bar .dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #6b6355;
-}
-
-.codewin-bar .dot:first-child {
-  background: var(--terra);
-}
-
-.codewin-bar .fname {
-  margin-left: 6px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.06em;
-  color: #b9b09a;
-}
-
-.codewin pre {
-  margin: 0;
-  padding: 14px 16px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 11.5px;
-  line-height: 1.75;
-  color: #e6dfcd;
-  overflow: hidden;
-}
-
-.codewin pre .cl {
-  display: block;
-}
-
-.codewin pre .kw {
-  color: var(--green-light);
-}
-
-.codewin pre .str {
-  color: #d9a05b;
-}
-
-.codewin pre .cm {
-  color: #8a8271;
-  font-style: italic;
-}
-
-.codewin pre .ty {
-  color: #d8b4a0;
-}
-
-/* ---------- cover art: resume document ---------- */
-
-.doc {
-  position: absolute;
-  left: 50%;
-  top: 12%;
-  transform: translateX(-50%);
-  width: 62%;
-  height: 76%;
-  background: var(--card);
-  border: 1px solid var(--line-strong);
-  border-left: 5px solid var(--terra);
-  box-shadow: 0 12px 28px rgba(28, 26, 23, 0.22);
-  padding: 18px 18px 14px;
-}
-
-.doc-name {
-  width: 52%;
-  height: 12px;
-  background: var(--ink);
-  margin-bottom: 8px;
-}
-
-.doc-role {
-  width: 34%;
-  height: 7px;
-  background: var(--terra);
-  margin-bottom: 16px;
-}
-
-.doc-line {
-  height: 6px;
-  background: #d9d2c0;
-  margin-bottom: 9px;
-}
-
-.doc-line.short {
-  width: 72%;
-}
-
-.doc-line.weak {
-  background: #e5cfa8;
-  border-bottom: 2px solid var(--green);
-}
-
-.doc .score {
-  position: absolute;
-  right: -14px;
-  bottom: -14px;
-  width: 66px;
-  height: 66px;
-  background: var(--green);
-  color: var(--paper);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.doc .score b {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 1.45rem;
-  line-height: 1;
-  font-weight: 600;
-}
-
-.doc .score span {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.52rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  margin-top: 3px;
-}
-
-.cover-caption {
-  position: absolute;
-  left: 14px;
-  bottom: 12px;
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
 }
 
 /* ---------- how it works ---------- */
@@ -897,15 +751,6 @@ a:focus-visible {
 
   .footer-band {
     padding: 32px 24px;
-  }
-
-  .card-foot {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .card-foot .buybtn {
-    max-width: none;
   }
 
   .table {

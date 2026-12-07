@@ -31,6 +31,17 @@ export default function Home() {
           <b>Secure checkout by Stripe</b> · Test mode — no real money ·
           Orders recorded by webhook
         </p>
+        <div className="hero-specs">
+          <div>
+            <span>03</span> digital products
+          </div>
+          <div>
+            <span>$19 – $49</span> one-time purchase
+          </div>
+          <div>
+            <span>Test mode</span> no real money moves
+          </div>
+        </div>
       </section>
       <Storefront configured={configured} />
     </main>

@@ -37,131 +37,22 @@ function BuyButton({ product, disabled }: { product: Product; disabled: boolean 
   );
 }
 
-/* ---------- cover art, crafted from each product's real content ---------- */
+/* ---------- real cover art: generated product covers, one per product ---------- */
 
-function FlowCover() {
-  return (
-    <svg
-      className="flow-svg"
-      viewBox="0 0 400 300"
-      preserveAspectRatio="xMidYMid slice"
-      role="img"
-      aria-label="Flow diagram of the five approval flows in the pack"
-    >
-      <defs>
-        <marker
-          id="arr"
-          viewBox="0 0 10 10"
-          refX="9"
-          refY="5"
-          markerWidth="7"
-          markerHeight="7"
-          orient="auto-start-reverse"
-        >
-          <path d="M0,0 L10,5 L0,10 z" fill="#f7f3ea" opacity="0.7" />
-        </marker>
-      </defs>
-      <text x="24" y="22" className="flow-label">
-        WHEN A RECORD IS CREATED
-      </text>
-      <line x1="99" y1="82" x2="99" y2="136" stroke="#f7f3ea" strokeOpacity="0.55" strokeWidth="1.5" markerEnd="url(#arr)" />
-      <line x1="301" y1="82" x2="301" y2="136" stroke="#f7f3ea" strokeOpacity="0.55" strokeWidth="1.5" markerEnd="url(#arr)" />
-      <path d="M99 182 V209 H160 V236" fill="none" stroke="#f7f3ea" strokeOpacity="0.55" strokeWidth="1.5" markerEnd="url(#arr)" />
-      <path d="M301 182 V209 H240 V236" fill="none" stroke="#f7f3ea" strokeOpacity="0.55" strokeWidth="1.5" markerEnd="url(#arr)" />
-      <g>
-        <rect x="24" y="36" width="150" height="46" rx="4" fill="#143627" stroke="#f7f3ea" strokeOpacity="0.35" />
-        <text x="38" y="65" className="node-label">Leave approval</text>
-      </g>
-      <g>
-        <rect x="226" y="36" width="150" height="46" rx="4" fill="#143627" stroke="#f7f3ea" strokeOpacity="0.35" />
-        <text x="240" y="65" className="node-label">Expense approval</text>
-      </g>
-      <g>
-        <rect x="24" y="136" width="150" height="46" rx="4" fill="#143627" stroke="#f7f3ea" strokeOpacity="0.35" />
-        <text x="38" y="165" className="node-label">Case escalation</text>
-      </g>
-      <g>
-        <rect x="226" y="136" width="150" height="46" rx="4" fill="#143627" stroke="#f7f3ea" strokeOpacity="0.35" />
-        <text x="240" y="165" className="node-label">Document review</text>
-      </g>
-      <g>
-        <rect x="125" y="236" width="150" height="46" rx="4" fill="#143627" stroke="#f7f3ea" strokeOpacity="0.35" />
-        <text x="139" y="265" className="node-label">Daily digest</text>
-      </g>
-    </svg>
-  );
-}
-
-function CodeCover() {
-  return (
-    <div className="codewin">
-      <div className="codewin-bar">
-        <span className="dot" />
-        <span className="dot" />
-        <span className="dot" />
-        <span className="fname">Plugin.cs</span>
-      </div>
-      <pre>
-        <span className="cl">
-          <span className="kw">public void</span> Execute(IServiceProvider sp)
-        </span>
-        <span className="cl">{"{"}</span>
-        <span className="cl">
-          {"    "}
-          <span className="kw">var</span> ctx = (<span className="ty">IPluginExecutionContext</span>)
-        </span>
-        <span className="cl">
-          {"        "}sp.GetService(<span className="kw">typeof</span>(
-          <span className="ty">IPluginExecutionContext</span>));
-        </span>
-        <span className="cl">
-          {"    "}
-          <span className="kw">if</span> (ctx.MessageName != <span className="str">&quot;Create&quot;</span>){" "}
-          <span className="kw">return</span>;
-        </span>
-        <span className="cl">
-          {"    "}
-          <span className="cm">// validate, then assign the owner</span>
-        </span>
-        <span className="cl">{"    "}service.Update(entity);</span>
-        <span className="cl">{"}"}</span>
-      </pre>
-    </div>
-  );
-}
-
-function ResumeCover() {
-  return (
-    <>
-      <div className="doc">
-        <div className="doc-name" />
-        <div className="doc-role" />
-        <div className="doc-line" />
-        <div className="doc-line short" />
-        <div className="doc-line weak" />
-        <div className="doc-line" />
-        <div className="doc-line short" />
-        <div className="score">
-          <b>87</b>
-          <span>AI score</span>
-        </div>
-      </div>
-      <span className="cover-caption">Your weakest section, rewritten</span>
-    </>
-  );
-}
-
-function ProductCover({ id }: { id: string }) {
-  if (id === "flow-template-pack") return <FlowCover />;
-  if (id === "d365-plugin-starter-kit") return <CodeCover />;
-  return <ResumeCover />;
-}
-
-function coverClass(id: string) {
-  if (id === "flow-template-pack") return "cover-flow";
-  if (id === "d365-plugin-starter-kit") return "cover-code";
-  return "cover-resume";
-}
+const COVERS: Record<string, { src: string; alt: string }> = {
+  "flow-template-pack": {
+    src: "/covers/flow-pack.jpg",
+    alt: "Cover for the Power Automate Flow Template Pack: five deep-green workflow steps linked by arrows on warm paper",
+  },
+  "d365-plugin-starter-kit": {
+    src: "/covers/plugin-kit.jpg",
+    alt: "Cover for the Dynamics 365 Plugin Starter Kit: a C# plugin code window with a passing-tests checklist",
+  },
+  "ai-resume-review": {
+    src: "/covers/resume-review.jpg",
+    alt: "Cover for the AI Resume Review: a resume sheet with a highlighted section and an 87 AI score badge",
+  },
+};
 
 /* What's inside each product — taken from the real product descriptions. */
 const INCLUDES: Record<string, string[]> = {
@@ -211,33 +102,39 @@ export default function Storefront({ configured }: { configured: boolean }) {
       </div>
 
       <div className="grid">
-        {PRODUCTS.map((product) => (
-          <article className="card" key={product.id}>
-            <div className={`cover ${coverClass(product.id)}`}>
-              <ProductCover id={product.id} />
-            </div>
-            <div className="card-body">
-              <span className="tag">{product.tag}</span>
-              <h2>{product.name}</h2>
-              <p className="benefit">{product.description}</p>
-              <p className="includes-label">What&rsquo;s inside</p>
-              <ul className="includes">
-                {(INCLUDES[product.id] ?? []).map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <div className="card-foot">
-                <div>
-                  <div className="price">{formatPrice(product.priceCents)}</div>
-                  <span className="per">One-time</span>
+        {PRODUCTS.map((product, i) => {
+          const cover = COVERS[product.id];
+          return (
+            <article className="card" key={product.id}>
+              <div className="cover">
+                <img src={cover.src} alt={cover.alt} loading="lazy" />
+              </div>
+              <div className="card-body">
+                <div className="card-top">
+                  <span className="index">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="tag">{product.tag}</span>
                 </div>
-                <div className="buybtn">
-                  <BuyButton product={product} disabled={!configured} />
+                <h2>{product.name}</h2>
+                <p className="benefit">{product.description}</p>
+                <p className="includes-label">What&rsquo;s inside</p>
+                <ul className="includes">
+                  {(INCLUDES[product.id] ?? []).map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <div className="card-foot">
+                  <div className="price-row">
+                    <div className="price">{formatPrice(product.priceCents)}</div>
+                    <span className="per">One-time purchase</span>
+                  </div>
+                  <div className="buybtn">
+                    <BuyButton product={product} disabled={!configured} />
+                  </div>
                 </div>
               </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
 
       <div className="section-head" id="how">
