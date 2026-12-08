@@ -4,6 +4,8 @@ export type Product = {
   description: string;
   priceCents: number;
   tag: string;
+  image: string;
+  specs: string[];
 };
 
 export const PRODUCTS: Product[] = [
@@ -14,6 +16,12 @@ export const PRODUCTS: Product[] = [
       "5 production-ready approval and notification flow templates for Dynamics 365 and Microsoft 365: leave approval, expense approval, case escalation, document review and daily digest. JSON exports with a setup guide.",
     priceCents: 2900,
     tag: "Power Automate",
+    image: "/covers/flow-pack-white.jpg",
+    specs: [
+      "5 flow templates: leave approval, expense approval, case escalation, document review, daily digest",
+      "JSON exports with a setup guide",
+      "For Dynamics 365 and Microsoft 365",
+    ],
   },
   {
     id: "d365-plugin-starter-kit",
@@ -22,6 +30,13 @@ export const PRODUCTS: Product[] = [
       "A C# Dataverse plugin starter: pre/post-operation samples, early-bound style helpers, and xUnit + FakeXrmEasy tests that pass out of the box. Built from real day-job plugin work, with all client details removed.",
     priceCents: 4900,
     tag: "Dynamics 365",
+    image: "/covers/plugin-kit-white.jpg",
+    specs: [
+      "C# Dataverse plugin starter",
+      "Pre/post-operation samples",
+      "Early-bound style helpers",
+      "xUnit + FakeXrmEasy tests that pass out of the box",
+    ],
   },
   {
     id: "ai-resume-review",
@@ -30,6 +45,12 @@ export const PRODUCTS: Product[] = [
       "One AI-powered resume review against a job description you paste in: bullet improvements, keyword gaps and a rewrite of your weakest section. The same engine behind the HireSense demo.",
     priceCents: 1900,
     tag: "AI",
+    image: "/covers/resume-review-white.jpg",
+    specs: [
+      "1 AI resume review credit",
+      "Reviewed against a job description you paste in",
+      "Bullet improvements, keyword gaps and a rewrite of your weakest section",
+    ],
   },
 ];
 
